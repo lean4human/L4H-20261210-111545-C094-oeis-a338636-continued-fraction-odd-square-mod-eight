@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111545-C094-oeis-a338636-continued-fraction-odd-square-mod-eight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the unique formal power series in $\\mathbb{Z}[[x]]$ with $A(0)=1$ satisfying the continued fraction\n\n$$\n1=A(x)-\\frac{x}{A(x)-\\dfrac{3^2x}{A(x)-\\dfrac{5^2x}{A(x)-\\dfrac{7^2x}{A(x)-\\cdots}}}}.\n$$\n\nHanna conjectured that $8\\mid a(n)$ for every integer $n>1$.",
+          "title": "Hanna’s divisibility-by-eight conjecture for the coefficients of OEIS A338636",
+          "value": "The conjecture specifies the reduction of the entire odd-square continued fraction series modulo $8$. Its only nonzero terms modulo $8$ would be $1+x$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 是 $\\mathbb{Z}[[x]]$ 中满足 $A(0)=1$ 和下列连分数等式的唯一形式幂级数。\n\n$$\n1=A(x)-\\frac{x}{A(x)-\\dfrac{3^2x}{A(x)-\\dfrac{5^2x}{A(x)-\\dfrac{7^2x}{A(x)-\\cdots}}}}.\n$$\n\nHanna 猜想，对每个整数 $n>1$，均有 $8\\mid a(n)$。",
+          "title": "Hanna 关于 OEIS A338636 系数被 8 整除的猜想",
+          "value": "这条猜想刻画奇数平方加权连分数的整个生成级数模 $8$ 的结果。模 $8$ 后只剩下 $1+x$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A338636, FORMULA, first line, “a(n) = 0 (mod 8) for n > 1 (conjecture).” NAME gives the continued fraction. OFFSET and EXAMPLE give the indexing and initial coefficients.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A338636. Lien-Hung Su gave a written argument for this congruence in the November 12, 2026 COMMENTS entry. The pinned TrureTuring formalization proves the complete modulo-eight conjecture.",
+        "revision": "4b8659bd3d9466111c06f20885b3615290ff7857",
+        "sha256": "03251391c20e1c2d607f1233be4eb3d92a2789236555dafb6129a9c6a0801d2a"
+      },
+      "state": "preparing",
+      "target_digest": "db65ebd64599cc1d67a26443e3bb8b8a3264f3f20972af77d478e7fd665c46d4"
+    }
+  }
 }
