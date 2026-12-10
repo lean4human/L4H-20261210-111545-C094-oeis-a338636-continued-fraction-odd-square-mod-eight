@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The normalization fixes coefficient zero. Depth zero through degree one includes the outer x/A and forces the degree-one coefficient to be one.",
+      "clause": "normalized-unique-series",
+      "conclusion": "The witness A satisfies the relation and every other qualifying B equals A. Thus existence and uniqueness are both obligations.",
+      "definitions": "PowerSeries ℤ is the ordinary formal power series ring ℤ[[x]], and constantCoeff A = 1 expresses A(0)=1.",
+      "dependencies": "Target lines 12–15 give the shared predicate. TrureTuring generating_equation and generating_unique give the existence and uniqueness obligations separately.",
+      "hypotheses": "The qualifying predicate includes both the constant coefficient one and the finite-depth equations. B is tested against the identical predicate.",
+      "nonvacuity": "OEIS EXAMPLE gives constant and linear coefficients one. At the pinned revision, generating_equation provides a series satisfying the full defining predicate.",
+      "quantifiers": "The existential binder selects one integer series. The universal binder B ranges over every integer series satisfying the same normalized relation.",
+      "scope_and_credit": "The unique normalized series makes the referent of the OEIS NAME and FORMULA precise. Paul D. Hanna is credited as the OEIS entry author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient exists and equals one. The degree-one coefficient exists and equals one, as in the source example. Both are outside divisibility.",
+      "clause": "ordinary-coefficients",
+      "conclusion": "Every occurrence of a(n) in the divisibility claim refers to the ordinary degree-n coefficient of that one witness.",
+      "definitions": "The term coeff n A is [x^n]A(x), an integer ordinary coefficient. There is no factorial in the extraction.",
+      "dependencies": "OEIS OFFSET 0,3 and EXAMPLE fix the starting index and ordinary expansion. Mathlib PowerSeries.coeff supplies the coefficient operation.",
+      "hypotheses": "A is the witness from the normalized equation. The choice of coefficient operator introduces no additional hypotheses.",
+      "nonvacuity": "The first tested index is n=2, and OEIS EXAMPLE lists a(2)=8. The claim extends to all higher indices of the same series.",
+      "quantifiers": "The expansion and coefficient extraction are indexed by natural degrees starting at zero. The conclusion separately restricts them to degrees greater than one.",
+      "scope_and_credit": "This clause fixes the indexing of A338636. It applies to the subject of Hanna’s first FORMULA conjecture and supplies no statement about other sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d=0 the first inner tail is A, giving A−X/A. At d=1 it is A−9X/A, so the next numerator is 3² times X.",
+      "clause": "odd-square-fraction",
+      "conclusion": "The displayed NAME expression equates the constant series one with A minus the outer quotient, as implemented by the coefficient equality.",
+      "definitions": "The outer numerator is X with weight one, and tail index one begins with (2·1+1)²=3². Deeper weights are 5², 7², and subsequent odd squares.",
+      "dependencies": "The tail recursion at Target lines 6–9 and the integer unit inverse determine the nested divisions. OEIS NAME and EXAMPLE fix the weights and minus signs.",
+      "hypotheses": "The frozen predicate takes A with constant coefficient one, which makes each denominator with that constant coefficient a unit over ℤ.",
+      "nonvacuity": "The source EXAMPLE repeats the same fraction and a series beginning 1+x+8x². The upstream generating_equation supplies a witness for every depth.",
+      "quantifiers": "At each natural depth d, the defining equation applies to every natural degree n with n ≤ d + 1. The first inner tail is indexed by j=1.",
+      "scope_and_credit": "This is the shared defining equation in Hanna’s OEIS entry. The target uses it for the first FORMULA conjecture, with the second and third recorded separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero returns A at every j. At positive depth, j+1 names the next odd square and d is the remaining depth. The helper’s extra j=0 is unused here.",
+      "clause": "finite-denominators-and-units",
+      "conclusion": "The helper returns exactly the finite denominator in the assumptions, with constant coefficient one when its input is normalized.",
+      "definitions": "The base case T_{j,0}=A ends the denominator. The successor uses (2j+1)², multiplies by X, divides by T_{j+1,d}, and subtracts from A.",
+      "dependencies": "Mathlib C, X, and invOfUnit encode integer constant series, the indeterminate, and formal inversion. The pinned finiteTail uses the same recursion.",
+      "hypotheses": "A has constant term one. Subtracting the X-multiple preserves the constant term at each recursion step, so the formal inverse with unit one is legitimate.",
+      "nonvacuity": "For the positive index j=1 both d=0 and d=1 are included. Their denominators A and A−9X/A have constant coefficient one for the qualifying series.",
+      "quantifiers": "The finite tail uses natural j and d. Its defining series applications start at j=1 and the recursion increases j, so all mathematical j ≥ 1 are covered.",
+      "scope_and_credit": "The tail is the formal precision convention for the nested fraction in OEIS NAME. Its recursion carries no independent congruence claim or attribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero checks degrees zero and one. At each depth the least excluded degree is d+2, and every fixed degree is checked once d is large enough.",
+      "clause": "finite-depth-precision",
+      "conclusion": "Each deeper replacement of the terminal A first differs by an X-multiple. Each enclosing unit inverse preserves agreement to that order and its X raises it by one. Thus the infinite expression has exactly the coefficients tested at depth d through degree d+1.",
+      "definitions": "The coefficients compared are those of the constant series one and A minus the product of X and the formal inverse of the tail at index one and depth d.",
+      "dependencies": "The correspondence uses X-adic stabilization under multiplication by X and inversion of unit denominators, matching the upstream finiteTail and generating_equation.",
+      "hypotheses": "Constant coefficient one ensures formal inversion. Equality is coefficientwise in the indicated range for every truncation depth.",
+      "nonvacuity": "The agreement window contains two degrees already at d=0. The fixed generating_equation establishes all windows for a single series over ℤ.",
+      "quantifiers": "The condition is universal in d and n over ℕ with n ≤ d+1 inclusive. Both the constant term and degree d+1 are checked at each depth.",
+      "scope_and_credit": "Finite depth gives a formal interpretation of the OEIS NAME equation. Universal coefficient tests retain the infinite scope of the source formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source starts the claim at n=2 and lists a(2)=8. The initial coefficients a(0)=a(1)=1 are outside the stated range.",
+      "clause": "divisibility-by-eight",
+      "conclusion": "The direction is the positive assertion that 8 divides a(n) for each qualifying n. The witness series is also required to exist and be unique.",
+      "definitions": "The right operand of integer divisibility is the ordinary coefficient coeff n A. Divisibility by eight is precisely a(n) ≡ 0 modulo 8.",
+      "dependencies": "After coeff_mk identifies the coefficients of generatingSeries with a n, the pinned hanna_conjecture has exactly the stated integer divisibility type.",
+      "hypotheses": "The coefficient is taken from the unique normalized integer series specified by the preceding conjuncts. The only separate index restriction is n > 1.",
+      "nonvacuity": "There are qualifying indices at every degree from two onward. The upstream hanna_conjecture is quantified over every such index, beyond the finite DATA.",
+      "quantifiers": "The divisibility condition holds for all natural n with 1 < n. Every integer n > 1 is a natural index, so the bilingual quantifier is equivalent.",
+      "scope_and_credit": "OEIS FORMULA first line is Hanna’s conjecture. Lien-Hung Su’s dated COMMENTS supplies a later written argument, while TrureTuring supplies the cited Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d0233f5050e3670de36b9a8b2ba9995aae2673c0d1adcb8fdab344303a17d54",
+  "repository": "lean4human/L4H-20261210-111545-C094-oeis-a338636-continued-fraction-odd-square-mod-eight",
+  "reviewer_operation": "site-review-UKR6wnXfsLJfZMjiuK9UQFLPc3wrvbGb5nshJGT6df0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A338636 NAME gives the odd-square continued fraction, OFFSET starts indexing at zero, and EXAMPLE fixes the ordinary expansion with constant coefficient one. The frozen proposition expresses the unique normalized integer series via every finite window and states FORMULA line one for all n greater than one. Both further FORMULA conjectures concern distinct modulo-three index characterizations and have separate source coordinates. The fourth FORMULA line is Kotesovec’s signed asymptotic assertion outside this target.",
+  "source_digest": "03251391c20e1c2d607f1233be4eb3d92a2789236555dafb6129a9c6a0801d2a",
+  "target_id": "proposition"
+}

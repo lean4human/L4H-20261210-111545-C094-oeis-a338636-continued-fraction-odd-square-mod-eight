@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the unique formal power series in $\\mathbb{Z}[[x]]$ with $A(0)=1$ satisfying the continued fraction",
+      "id": "normalized-unique-series",
+      "lean_fragment": "  ∃ A : PowerSeries ℤ, a338636IsGeneratingSeries A ∧\n    (∀ B : PowerSeries ℤ, a338636IsGeneratingSeries B → B = A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are ordinary coefficients $a(n)=[x^n]A(x)$, starting at $n=0$. For a finite truncation, define",
+      "id": "ordinary-coefficients",
+      "lean_fragment": "    ∀ n : ℕ, 1 < n → (8 : ℤ) ∣ coeff n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n1=A(x)-\\frac{x}{A(x)-\\dfrac{3^2x}{A(x)-\\dfrac{5^2x}{A(x)-\\dfrac{7^2x}{A(x)-\\cdots}}}}.\n$$",
+      "id": "odd-square-fraction",
+      "lean_fragment": "    ∀ d n : ℕ, n ≤ d + 1 → coeff n (1 : PowerSeries ℤ) =\n      coeff n (A - X * invOfUnit (a338636FiniteTail A 1 d) 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are ordinary coefficients $a(n)=[x^n]A(x)$, starting at $n=0$. For a finite truncation, define\n\n$$\nT_{j,0}=A,\\qquad T_{j,d+1}=A-\\frac{(2j+1)^2x}{T_{j+1,d}}\\qquad(j\\ge 1,\\ d\\ge 0).\n$$\n\nEach $T_{j,d}$ has constant term $1$, so division uses its formal series inverse. At every depth $d$, the defining equation means that $1$ and $A-x/T_{1,d}$ agree in degrees $0$ through $d+1$.",
+      "id": "finite-denominators-and-units",
+      "lean_fragment": "noncomputable def a338636FiniteTail (A : PowerSeries ℤ) (j : ℕ) : ℕ → PowerSeries ℤ\n  | 0 => A\n  | d + 1 => A - C (((2 * j + 1 : ℕ) : ℤ) ^ 2) * X *\n      invOfUnit (a338636FiniteTail A (j + 1) d) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $T_{j,d}$ has constant term $1$, so division uses its formal series inverse. At every depth $d$, the defining equation means that $1$ and $A-x/T_{1,d}$ agree in degrees $0$ through $d+1$.",
+      "id": "finite-depth-precision",
+      "lean_fragment": "  constantCoeff A = 1 ∧\n    ∀ d n : ℕ, n ≤ d + 1 → coeff n (1 : PowerSeries ℤ) =\n      coeff n (A - X * invOfUnit (a338636FiniteTail A 1 d) 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that $8\\mid a(n)$ for every integer $n>1$.",
+      "id": "divisibility-by-eight",
+      "lean_fragment": "    ∀ n : ℕ, 1 < n → (8 : ℤ) ∣ coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4b8659bd3d9466111c06f20885b3615290ff7857",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the unique normalized series over the integers by finite denominators and coefficient agreement at every depth, and states the divisibility claim for all degrees greater than one.",
+      "credit": "Paul D. Hanna authored the OEIS entry and is credited for the first FORMULA conjecture. Lien-Hung Su’s comment dated November 12, 2026 gives a later written argument. The pinned TrureTuring module supplies the formal proof.",
+      "motivation": "The first conjecture in OEIS A338636 asks whether all coefficients above degree one vanish modulo eight in the generating series for the odd-square continued fraction.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the unique formal power series in $\\mathbb{Z}[[x]]$ with $A(0)=1$ satisfying the continued fraction\n\n$$\n1=A(x)-\\frac{x}{A(x)-\\dfrac{3^2x}{A(x)-\\dfrac{5^2x}{A(x)-\\dfrac{7^2x}{A(x)-\\cdots}}}}.\n$$\n\nHanna conjectured that $8\\mid a(n)$ for every integer $n>1$.",
+      "title": "Hanna’s divisibility-by-eight conjecture for the coefficients of OEIS A338636"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有限分母递推与所有深度的逐项系数相等刻画整数环上的唯一归一化级数，并要求其所有大于一次的系数都被 8 整除。",
+      "credit": "Paul D. Hanna 撰写 OEIS 条目并获署名为 FORMULA 第一条猜想的提出者。Lien-Hung Su 于 2026 年 11 月 12 日在 COMMENTS 给出后续书面论证。固定的 TrureTuring 模块提供形式化证明。",
+      "motivation": "OEIS A338636 的第一条猜想询问，奇数平方加权连分数所定义的生成级数中，次数大于一的系数是否全部模 8 为零。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 是 $\\mathbb{Z}[[x]]$ 中满足 $A(0)=1$ 和下列连分数等式的唯一形式幂级数。\n\n$$\n1=A(x)-\\frac{x}{A(x)-\\dfrac{3^2x}{A(x)-\\dfrac{5^2x}{A(x)-\\dfrac{7^2x}{A(x)-\\cdots}}}}.\n$$\n\nHanna 猜想，对每个整数 $n>1$，均有 $8\\mid a(n)$。",
+      "title": "Hanna 关于 OEIS A338636 系数被 8 整除的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111545-C094-oeis-a338636-continued-fraction-odd-square-mod-eight",
+  "review_scope": {
+    "boundary_cases": "The depth-zero tail is A and the window is degrees zero and one. The divisibility quantifier starts at degree two, consistent with the initial coefficients 1, 1, 8.",
+    "correspondence": {
+      "conclusion": "The target gives existence and uniqueness of the qualifying series and asserts integer divisibility by eight for every coefficient with index greater than one.",
+      "correspondence": "Each extra level multiplies denominator perturbations by X after unit inversion. At depth d the outer expression has stabilized through degree d+1. The Lean coefficients and natural indices express the source’s ordinary coefficients and lower bound.",
+      "definitions": "A is an ordinary formal power series over ℤ. Finite denominators end in A and each recursive numerator has weight (2j+1)² times X.",
+      "hypotheses": "A has constant coefficient one and the equation agrees through degree d+1 at every natural depth d. All used denominators then have constant coefficient one.",
+      "reviewer": "site-review-UKR6wnXfsLJfZMjiuK9UQFLPc3wrvbGb5nshJGT6df0",
+      "scope": "This target covers FORMULA line one and the series needed to interpret it. FORMULA lines two and three are independent residue-class characterizations modulo three.",
+      "source_statement": "OEIS A338636 FORMULA first line gives a(n) = 0 (mod 8) for n > 1. NAME gives the continued fraction, OFFSET begins at zero, and EXAMPLE gives the series starting 1+x+8x²."
+    },
+    "dependencies": "Mathlib’s PowerSeries.Inverse supplies the coefficient, constant-series, indeterminate, and unit-inverse operations. The cited TrureTuring lemmas are used by the solution, while the frozen target defines its own finite tail.",
+    "domains": "A and B are in ℤ[[x]]. The indices j, d, n are natural, the mathematical tail starts at j=1, and the coefficients and integer divisor lie in ℤ.",
+    "nonvacuity": "The target explicitly requires a witness for the normalized generating-series equation. The pinned generating_equation provides one and the source example confirms the initial terms.",
+    "preparer": "site-publication-4b8659bd3d9466111c06f20885b3615290ff7857",
+    "reviewer": "site-review-UKR6wnXfsLJfZMjiuK9UQFLPc3wrvbGb5nshJGT6df0",
+    "source_sha256": "03251391c20e1c2d607f1233be4eb3d92a2789236555dafb6129a9c6a0801d2a",
+    "target_digest": "db65ebd64599cc1d67a26443e3bb8b8a3264f3f20972af77d478e7fd665c46d4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A338636, FORMULA, first line, “a(n) = 0 (mod 8) for n > 1 (conjecture).” NAME gives the continued fraction. OFFSET and EXAMPLE give the indexing and initial coefficients.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A338636. Lien-Hung Su gave a written argument for this congruence in the November 12, 2026 COMMENTS entry. The pinned TrureTuring formalization proves the complete modulo-eight conjecture.",
+    "revision": "4b8659bd3d9466111c06f20885b3615290ff7857",
+    "sha256": "03251391c20e1c2d607f1233be4eb3d92a2789236555dafb6129a9c6a0801d2a"
+  },
+  "source_digest": "03251391c20e1c2d607f1233be4eb3d92a2789236555dafb6129a9c6a0801d2a",
+  "sources": {
+    "README.md": {
+      "sha256": "03251391c20e1c2d607f1233be4eb3d92a2789236555dafb6129a9c6a0801d2a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\n\n/-- A finite denominator with initial weight `(2*j+1)^2` and terminal denominator `A`. -/\nnoncomputable def a338636FiniteTail (A : PowerSeries ℤ) (j : ℕ) : ℕ → PowerSeries ℤ\n  | 0 => A\n  | d + 1 => A - C (((2 * j + 1 : ℕ) : ℤ) ^ 2) * X *\n      invOfUnit (a338636FiniteTail A (j + 1) d) 1\n\n/-- The normalized equation agrees in every degree through `d + 1` at depth `d`. -/\ndef a338636IsGeneratingSeries (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 1 ∧\n    ∀ d n : ℕ, n ≤ d + 1 → coeff n (1 : PowerSeries ℤ) =\n      coeff n (A - X * invOfUnit (a338636FiniteTail A 1 d) 1)\n\n/-- The unique series for OEIS A338636 has coefficients divisible by eight above degree one. -/\ndef wishpool_target_prop : Prop :=\n  ∃ A : PowerSeries ℤ, a338636IsGeneratingSeries A ∧\n    (∀ B : PowerSeries ℤ, a338636IsGeneratingSeries B → B = A) ∧\n    ∀ n : ℕ, 1 < n → (8 : ℤ) ∣ coeff n A\n",
+    "state": "preparing",
+    "target_digest": "db65ebd64599cc1d67a26443e3bb8b8a3264f3f20972af77d478e7fd665c46d4"
+  },
+  "target_id": "proposition"
+}
